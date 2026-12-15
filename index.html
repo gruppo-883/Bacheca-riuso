@@ -5,12 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mappa del Riuso</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: Arial, Helvetica, sans-serif;
       background: #eef7f2;
@@ -18,161 +13,180 @@
       padding: 20px;
       line-height: 1.5;
     }
-
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    header h1 {
-      color: #0f766e;
-      font-size: 1.85rem;
-      margin-bottom: 6px;
-    }
-
-    .nav-pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-bottom: 20px;
-    }
-
-    .nav-pills a {
-      text-decoration: none;
+    .wrap { max-width: 820px; margin: 0 auto; }
+    h1 { color: #0f766e; margin-bottom: 16px; }
+    .card {
       background: #ffffff;
-      color: #1e293b;
-      border: 1px solid #cbd5e1;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: bold;
-    }
-
-    .nav-pills a:hover {
-      background: #ccfbf1;
-      border-color: #0f766e;
-    }
-
-    .box {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 22px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
-    }
-
-    .box h2 {
-      color: #0f766e;
-      font-size: 1.25rem;
-      margin-bottom: 10px;
-    }
-
-    .map-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 16px;
-      align-items: start;
-      margin-top: 12px;
-    }
-
-    @media (max-width: 740px) {
-      .map-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .map-board {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      background: #e2f1e8;
-      border: 2px solid #99f6e4;
-      border-radius: 14px;
-      overflow: hidden;
-      cursor: crosshair;
-    }
-
-    .zone-label {
-      position: absolute;
-      font-size: 0.72rem;
-      font-weight: bold;
-      color: #334155;
-      background: rgba(255, 255, 255, 0.82);
-      padding: 3px 8px;
-      border-radius: 6px;
-      pointer-events: none;
-    }
-
-    .zone-tl { top: 10px; left: 10px; }
-    .zone-tr { top: 10px; right: 10px; }
-    .zone-bl { bottom: 10px; left: 10px; }
-    .zone-br { bottom: 10px; right: 10px; }
-
-    .pin {
-      position: absolute;
-      transform: translate(-50%, -50%);
-      border: 2px solid #ffffff;
-      border-radius: 999px;
-      padding: 4px 9px;
-      font-size: 0.76rem;
-      font-weight: bold;
-      color: #ffffff;
-      background: #0f766e;
-      cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
-      white-space: nowrap;
-      z-index: 2;
-    }
-
-    .pin.cat-Scambio { background: #b45309; }
-    .pin.cat-Riparazione { background: #be185d; }
-    .pin.cat-Scuola { background: #1d4ed8; }
-    .pin.cat-Raccolta { background: #0f766e; }
-
-    .pin.selected {
-      outline: 3px solid #0f172a;
-      z-index: 3;
-    }
-
-    .detail-box {
-      background: #f8fafc;
       border: 1px solid #cbd5e1;
       border-radius: 12px;
-      padding: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
     }
-
-    .tag {
-      display: inline-block;
-      background: #ccfbf1;
+    h2 { color: #0f766e; font-size: 1.15rem; margin-bottom: 10px; }
+    .pins { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .pin-btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #0f766e;
+      background: #ffffff;
       color: #0f766e;
-      font-size: 0.78rem;
       font-weight: bold;
-      padding: 2px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
+      cursor: pointer;
     }
+    .pin-btn.active {
+      background: #0f766e;
+      color: #ffffff;
+    }
+    .detail {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    input, select {
+      padding: 8px 10px;
+      border: 1px solid #94a3b8;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      flex: 1 1 180px;
+    }
+    button.add-btn {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      background: #0f766e;
+      color: #ffffff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Mappa del Riuso</h1>
 
-    .detail-box h3 {
-      font-size: 1.1rem;
-      margin-bottom: 4px;
-    }
+    <div class="card">
+      <h2>1. Seleziona un punto</h2>
+      <div class="pins" id="pins"></div>
+      <div class="detail" id="detail"></div>
+    </div>
 
-    .meta {
-      font-size: 0.84rem;
-      color: #475569;
-      margin-bottom: 8px;
-    }
+    <div class="card">
+      <h2>2. Aggiungi punto</h2>
+      <div class="row">
+        <input type="text" id="pName" placeholder="Nome punto (es. Scambio libri)" />
+        <input type="text" id="pZone" placeholder="Zona (es. Corridoio / Quartiere)" />
+        <select id="pType">
+          <option value="Scambio">Scambio</option>
+          <option value="Riuso">Riuso</option>
+          <option value="Raccolta">Raccolta</option>
+        </select>
+      </div>
+      <div class="row">
+        <input type="text" id="pDesc" placeholder="Cosa si può fare in questo punto?" />
+        <button type="button" class="add-btn" id="addBtn">Aggiungi</button>
+      </div>
+    </div>
+  </div>
 
-    .row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
+  <script>
+    (function () {
+      var STORAGE_KEY = "mappa_riuso_essenziale_v1";
+      var points = [
+        { id: "1", name: "Scaffale Riuso Scuola", zone: "Atrio", type: "Riuso", desc: "Quaderni ancora buoni, matite e cartelline da riutilizzare." },
+        { id: "2", name: "Scambio Libri", zone: "Biblioteca", type: "Scambio", desc: "Porta un libro letto e prendine uno disponibile." },
+        { id: "3", name: "Punto Raccolta & Compost", zone: "Cortile", type: "Raccolta", desc: "Conferimento corretto di carta, vetro, plastica e organico." }
+      ];
+      var selectedId = "1";
+
+      function save() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(points)); } catch (e) {}
+      }
+
+      function load() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              points = parsed;
+              selectedId = points[0].id;
+            }
+          }
+        } catch (e) {}
+      }
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function render() {
+        var pinsEl = document.getElementById("pins");
+        var detailEl = document.getElementById("detail");
+        var activePoint = points[0];
+
+        var btnsHtml = "";
+        for (var i = 0; i < points.length; i++) {
+          var p = points[i];
+          var isAct = p.id === selectedId;
+          if (isAct) activePoint = p;
+          btnsHtml +=
+            '<button type="button" class="pin-btn' + (isAct ? " active" : "") + '" data-id="' + esc(p.id) + '">' +
+            esc(p.name) + "</button>";
+        }
+        pinsEl.innerHTML = btnsHtml;
+
+        if (activePoint) {
+          detailEl.innerHTML =
+            "<div><strong>" + esc(activePoint.name) + "</strong> (" + esc(activePoint.type) + ")</div>" +
+            "<div><strong>Zona:</strong> " + esc(activePoint.zone) + "</div>" +
+            "<div style='margin-top:6px;'>" + esc(activePoint.desc) + "</div>";
+        }
+      }
+
+      document.addEventListener("click", function (e) {
+        var t = e.target;
+
+        if (t.className && t.className.indexOf("pin-btn") !== -1) {
+          selectedId = t.getAttribute("data-id");
+          render();
+          return;
+        }
+
+        if (t.id === "addBtn") {
+          var name = document.getElementById("pName").value.trim();
+          var zone = document.getElementById("pZone").value.trim();
+          var type = document.getElementById("pType").value;
+          var desc = document.getElementById("pDesc").value.trim();
+
+          if (!name) return;
+
+          var newId = String(Date.now());
+          points.push({
+            id: newId,
+            name: name,
+            zone: zone || "Non specificata",
+            type: type,
+            desc: desc || "Punto del riuso."
+          });
+          selectedId = newId;
+          save();
+          render();
+
+          document.getElementById("pName").value = "";
+          document.getElementById("pZone").value = "";
+          document.getElementById("pDesc").value = "";
+        }
+      });
+
+      load();
+      render();
+    })();
+  </script>
+</body>
+</html>
